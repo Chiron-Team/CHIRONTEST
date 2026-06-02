@@ -1,25 +1,13 @@
-import { getTaskController } from "./composition";
-import { TaskBoard } from "@interfaces/web/components/TaskBoard";
+import { Counter } from "@interfaces/web/components/Counter";
 
 /**
  * Server Component entry point.
- * Resolves the controller at the framework boundary, calls the use case
- * (via the controller), and hands plain DTOs to the presentation component.
+ * Renders the Counter UI centered on the viewport.
  */
-export default async function HomePage() {
-  const controller = getTaskController();
-  const tasks = await controller.list();
-
+export default function HomePage() {
   return (
-    <main className="container mx-auto max-w-2xl px-4 py-16">
-      <header className="mb-10 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">TEST1</h1>
-        <p className="mt-2 text-muted-foreground">
-          Next.js + TypeScript + Tailwind + shadcn/ui + Framer Motion, wired
-          with Clean Architecture.
-        </p>
-      </header>
-      <TaskBoard initialTasks={tasks} />
+    <main className="flex min-h-screen items-center justify-center px-4">
+      <Counter />
     </main>
   );
 }
